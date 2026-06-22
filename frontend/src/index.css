@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Suprafețe — 5 nivele de adâncime */
+  --bg-root:       #070810;
+  --bg-page:       #0f1117;
+  --bg-card:       #1a1b2e;
+  --bg-element:    #1e2035;
+  --bg-hover:      #252842;
+
+  /* Borduri */
+  --border:        #2e3155;
+  --border-subtle: #1e2035;
+
+  /* Text */
+  --text-primary:   #e2e8f0;
+  --text-secondary: #9ca3af;
+  --text-muted:     #4b5563;
+
+  /* Accente */
+  --accent-purple:   #7c3aed;
+  --accent-purple-l: #a78bfa;
+  --accent-pink:     #ec4899;
+  --gradient-main:   linear-gradient(135deg, #7c3aed, #ec4899);
+
+  /* Security Score */
+  --score-critical: #ef4444;
+  --score-warning:  #f59e0b;
+  --score-good:     #10b981;
+
+  /* Grafice */
+  --chart-blue:   #38bdf8;
+  --chart-orange: #f97316;
+}
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-surface text-gray-100 font-sans antialiased;
+    margin: 0;
+  }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--bg-page); }
+  ::-webkit-scrollbar-thumb { background: var(--bg-hover); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--border); }
+}
+
+@layer components {
+  .badge-critical { @apply bg-score-critical/15 text-red-300 border border-score-critical/40 px-2 py-0.5 rounded-md text-xs font-semibold; }
+  .badge-high     { @apply bg-orange-500/15 text-orange-300 border border-orange-500/40 px-2 py-0.5 rounded-md text-xs font-semibold; }
+  .badge-medium   { @apply bg-score-warning/15 text-amber-300 border border-score-warning/40 px-2 py-0.5 rounded-md text-xs font-semibold; }
+  .badge-low      { @apply bg-score-good/15 text-emerald-300 border border-score-good/40 px-2 py-0.5 rounded-md text-xs font-semibold; }
+  .badge-new      { @apply bg-chart-blue/15 text-sky-300 border border-chart-blue/40 px-2 py-0.5 rounded-md text-xs font-semibold; }
+  .badge-progress { @apply bg-primary-500/15 text-accent-purple-l border border-primary-500/40 px-2 py-0.5 rounded-md text-xs font-semibold; }
+  .badge-resolved { @apply bg-score-good/15 text-emerald-300 border border-score-good/40 px-2 py-0.5 rounded-md text-xs font-semibold; }
+
+  /* Badge PRIORITY — roșu/portocaliu, pulsating */
+  .badge-priority {
+    @apply inline-flex items-center gap-1 bg-orange-500/15 text-orange-300 border border-orange-500/50 px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide;
+    animation: pulse-priority 1.8s ease-in-out infinite;
+  }
+  /* Badge INCIDENT — mov mai intens */
+  .badge-incident {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide;
+    background: rgba(124, 58, 237, 0.28);
+    color: #c4b5fd;
+    border: 1px solid rgba(124, 58, 237, 0.7);
+  }
+
+  @keyframes pulse-priority {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.45); }
+    50%      { box-shadow: 0 0 0 4px rgba(249, 115, 22, 0); }
+  }
+
+  .card {
+    @apply rounded-xl p-6;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+  }
+  /* Card cu bordură care se luminează la hover */
+  .card-interactive {
+    @apply rounded-xl p-6 transition-colors duration-200;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+  }
+  .card-interactive:hover { border-color: rgba(124, 58, 237, 0.45); }
+
+  .btn-primary {
+    @apply text-white px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    background: var(--gradient-main);
+  }
+  .btn-primary:hover { @apply opacity-90 shadow-lg shadow-primary-500/20; }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { @apply opacity-50 cursor-not-allowed; }
+
+  .btn-secondary {
+    @apply text-gray-200 px-4 py-2 rounded-lg font-medium transition-colors;
+    background: var(--bg-element);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: var(--bg-hover); }
+  .btn-secondary:active { transform: scale(0.98); }
+
+  .btn-danger { @apply bg-score-critical hover:bg-danger-600 text-white px-4 py-2 rounded-lg font-medium transition-colors; }
+
+  .input {
+    @apply rounded-lg px-3 py-2 text-gray-100 placeholder-gray-500 focus:outline-none transition-colors w-full;
+    background: var(--bg-element);
+    border: 1px solid var(--border);
+  }
+  .input:focus { border-color: var(--accent-purple); }
+
+  .select {
+    @apply rounded-lg px-3 py-2 text-gray-100 focus:outline-none transition-colors w-full;
+    background: var(--bg-element);
+    border: 1px solid var(--border);
+  }
+  .select:focus { border-color: var(--accent-purple); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@layer utilities {
+  /* Titlu cu gradient violet → pink */
+  .gradient-text {
+    background: linear-gradient(130deg, #a78bfa 0%, #f472b6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}

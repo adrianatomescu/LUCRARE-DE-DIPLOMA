@@ -1,0 +1,18 @@
+CoreShield — Raport de evaluare model
+=============================================
+Accuracy (train):      0.9748
+Accuracy (validation): 0.8588
+Accuracy (test):       0.8586
+Macro F1 (test):       0.8377
+
+Per-class metrics (test):
+              precision    recall  f1-score   support
+
+         LOW       0.90      0.92      0.91      3014
+      MEDIUM       0.85      0.81      0.83      2249
+        HIGH       0.81      0.83      0.82      1493
+    CRITICAL       0.78      0.78      0.78       747
+
+    accuracy                           0.86      7503
+   macro avg       0.84      0.84      0.84      7503
+weighted avg       0.86      0.86      0.86      7503
